@@ -1,150 +1,242 @@
-/**
- * FULL SCREEN REBUILD PROMPT — DO NOT PATCH EXISTING UI
- *
- * Task: Build a complete React Native Expo landing screen from scratch
- * for a medical app called "ArogyaNet".
- *
- * STRICT RULES:
- * - Do NOT reuse existing layout logic
- * - Rebuild UI completely inside return()
- * - No navigation, no backend, UI only
- * - Use ONLY: View, Text, Image, Pressable, LinearGradient
- *
- * DESIGN GOAL:
- * Clean, modern healthcare onboarding screen with green theme (#1B5E20 family)
- *
- * SCREEN STRUCTURE:
- *
- * 1. Background
- * - Light green to white gradient
- * - Subtle India map watermark (low opacity, decorative)
- *
- * 2. Hero Section (centered)
- * - Medical icon (hands holding cross OR minimal cross icon)
- * - Title: "ArogyaNet" (bold, green, centered)
- * - Tagline:
- *   "Har kadam swasthya ki aur, har jeevan behtar kal ki aur."
- *
- * 3. Feature Row (horizontal, centered)
- * - 3 items:
- *   🛡️ Surakshit
- *   ❤️ Swasth
- *   👥 Sabke liye
- *
- * 4. Bottom Illustration
- * - Taj Mahal silhouette (minimal, soft green, decorative)
- *
- * 5. CTA Button (bottom)
- * - Text: "Get Started"
- * - Full width rounded button
- * - Dark green background (#1B5E20)
- * - White text
- *
- * STYLE GUIDELINES:
- * - modern UI / healthcare app aesthetic
- * - soft shadows, rounded corners
- * - proper spacing hierarchy
- * - centered alignment for hero section
- *
- * OUTPUT REQUIREMENT:
- * Return ONLY the complete JSX + styles needed inside this file.
- */
-
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+
+const capabilityCards = [
+  {
+    title: "Smart resource allocation",
+    description:
+      "Moves first-pass screening away from crowded desks and into a guided kiosk flow.",
+    accent: "#1B5E20",
+  },
+  {
+    title: "Doctor verified",
+    description:
+      "Keeps a licensed professional in the loop before any prescription is approved.",
+    accent: "#2E7D32",
+  },
+  {
+    title: "Emergency ready",
+    description:
+      "Surfaces blood group, allergies, and emergency contacts when time matters most.",
+    accent: "#0F766E",
+  },
+];
+
+const flowSteps = [
+  {
+    step: "01",
+    title: "Kiosk intake",
+    description:
+      "Text or voice symptoms are captured in a clean, guided entry flow.",
+  },
+  {
+    step: "02",
+    title: "AI triage",
+    description:
+      "The model returns a structured preliminary report, not a final diagnosis.",
+  },
+  {
+    step: "03",
+    title: "Human review",
+    description:
+      "A doctor verifies the summary and approves or edits the prescription.",
+  },
+  {
+    step: "04",
+    title: "Secure handoff",
+    description:
+      "The approved prescription connects to identity and emergency records.",
+  },
+];
+
+const sourceAnchors = [
+  {
+    label: "WHO",
+    description: "Primary care access, digital health, and safety framing.",
+  },
+  {
+    label: "MoHFW / ABDM",
+    description: "Indian digital health identity and interoperability context.",
+  },
+  {
+    label: "NFHS",
+    description: "Public health access patterns and underserved-care evidence.",
+  },
+  {
+    label: "Emergency care studies",
+    description: "Fast retrieval of allergies and history in urgent response.",
+  },
+];
+
+const guardrails = [
+  "Simulated Aadhaar and pharmacy flows for demo safety.",
+  "Human verification stays in the final prescription loop.",
+  "No autonomous diagnosis claims in the abstract or pitch.",
+];
 
 export default function Index() {
   return (
     <LinearGradient
-      colors={["#F1F8F5", "#E8F5E9"]}
+      colors={["#F6FBF7", "#EEF8F0", "#E4F2E9"]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={styles.screen}
     >
-      {/* Decorative Watermark - India Map */}
-      <View style={styles.watermarkContainer}>
-        <Text style={styles.watermark}>🇮🇳</Text>
-      </View>
+      <View style={styles.glowTop} />
+      <View style={styles.glowBottom} />
 
-      {/* Full Screen Layout */}
-      <View style={styles.mainContainer}>
-        {/* Hero Section - Centered */}
-        <View style={styles.heroSection}>
-          {/* Medical Icon */}
-          <View style={styles.iconWrapper}>
-            <View style={styles.handsCross}>
-              <Text style={styles.crossIcon}>✚</Text>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <LinearGradient
+          colors={["#0F4C2A", "#1B5E20", "#22713A"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.heroCard}
+        >
+          <View style={styles.heroBadge}>
+            <Text style={styles.heroBadgeText}>Hackathon core</Text>
+          </View>
+
+          <Text style={styles.heroKicker}>
+            Smart resource allocation • Rapid crisis response
+          </Text>
+          <Text style={styles.heroTitle}>ArogyaNet</Text>
+          <Text style={styles.heroCopy}>
+            AI-assisted kiosk intake, doctor-verified prescriptions, secure patient identity,
+            and emergency-ready health data.
+          </Text>
+
+          <View style={styles.heroPills}>
+            <View style={styles.heroPill}>
+              <Text style={styles.heroPillText}>AI triage</Text>
+            </View>
+            <View style={styles.heroPill}>
+              <Text style={styles.heroPillText}>Doctor review</Text>
+            </View>
+            <View style={styles.heroPill}>
+              <Text style={styles.heroPillText}>Emergency profile</Text>
             </View>
           </View>
 
-          {/* App Title */}
-          <Text style={styles.appTitle}>ArogyaNet</Text>
+          <View style={styles.actionRow}>
+            <Pressable
+              style={({ pressed }) => [styles.primaryButton, pressed && styles.primaryButtonPressed]}
+              onPress={() => {}}
+            >
+              <Text style={styles.primaryButtonText}>Prototype flow</Text>
+            </Pressable>
 
-          {/* Tagline */}
-          <Text style={styles.taglineText}>
-            Har kadam swasthya ki aur, har jeevan behtar kal ki aur.
+            <Pressable
+              style={({ pressed }) => [
+                styles.secondaryButton,
+                pressed && styles.secondaryButtonPressed,
+              ]}
+              onPress={() => {}}
+            >
+              <Text style={styles.secondaryButtonText}>System map</Text>
+            </Pressable>
+          </View>
+        </LinearGradient>
+
+        <SectionHeader
+          eyebrow="Why this wins"
+          title="A focused demo for judges"
+          description="The product story stays centered on access, speed, and safe clinical handoff."
+        />
+
+        <View style={styles.cardGrid}>
+          {capabilityCards.map((card) => (
+            <View key={card.title} style={styles.capabilityCard}>
+              <View style={[styles.accentBar, { backgroundColor: card.accent }]} />
+              <Text style={styles.capabilityTitle}>{card.title}</Text>
+              <Text style={styles.capabilityDescription}>{card.description}</Text>
+            </View>
+          ))}
+        </View>
+
+        <SectionHeader
+          eyebrow="Demo path"
+          title="How the system behaves"
+          description="Each step maps to a visible demo artifact instead of a vague claim."
+        />
+
+        <View style={styles.timeline}>
+          {flowSteps.map((step, index) => (
+            <View key={step.step} style={styles.timelineRow}>
+              <View style={styles.stepBadge}>
+                <Text style={styles.stepBadgeText}>{step.step}</Text>
+              </View>
+
+              <View style={styles.stepBody}>
+                <Text style={styles.stepTitle}>{step.title}</Text>
+                <Text style={styles.stepDescription}>{step.description}</Text>
+              </View>
+
+              {index < flowSteps.length - 1 ? <View style={styles.timelineConnector} /> : null}
+            </View>
+          ))}
+        </View>
+
+        <SectionHeader
+          eyebrow="Guardrails"
+          title="What we will not overclaim"
+          description="The prototype stays credible by simulating sensitive integrations instead of pretending they are live."
+        />
+
+        <View style={styles.guardrailCard}>
+          {guardrails.map((item) => (
+            <View key={item} style={styles.guardrailRow}>
+              <View style={styles.guardrailDot} />
+              <Text style={styles.guardrailText}>{item}</Text>
+            </View>
+          ))}
+        </View>
+
+        <SectionHeader
+          eyebrow="Research spine"
+          title="Sources that justify the pitch"
+          description="The abstract should be backed by public-health and digital-health references, not guesses."
+        />
+
+        <View style={styles.sourceGrid}>
+          {sourceAnchors.map((item) => (
+            <View key={item.label} style={styles.sourceCard}>
+              <Text style={styles.sourceLabel}>{item.label}</Text>
+              <Text style={styles.sourceDescription}>{item.description}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.footerCard}>
+          <Text style={styles.footerTitle}>Build target</Text>
+          <Text style={styles.footerCopy}>
+            Prototype intake, triage summary, doctor review, secure profile, and emergency data
+            retrieval in one polished flow.
           </Text>
         </View>
-
-        {/* Feature Row - Horizontal Layout */}
-        <View style={styles.featuresRow}>
-          {/* Feature 1: Surakshit */}
-          <View style={styles.featureBox}>
-            <View style={styles.featureCircle}>
-              <Text style={styles.featureEmoji}>🛡️</Text>
-            </View>
-            <Text style={styles.featureName}>Surakshit</Text>
-          </View>
-
-          {/* Feature 2: Swasth */}
-          <View style={styles.featureBox}>
-            <View style={styles.featureCircle}>
-              <Text style={styles.featureEmoji}>❤️</Text>
-            </View>
-            <Text style={styles.featureName}>Swasth</Text>
-          </View>
-
-          {/* Feature 3: Sabke liye */}
-          <View style={styles.featureBox}>
-            <View style={styles.featureCircle}>
-              <Text style={styles.featureEmoji}>👥</Text>
-            </View>
-            <Text style={styles.featureName}>Sabke liye</Text>
-          </View>
-        </View>
-
-        {/* Taj Mahal Illustration */}
-        <View style={styles.illustrationSection}>
-          <View style={styles.tajMahalContainer}>
-            {/* Central Dome */}
-            <View style={styles.mainDome} />
-            {/* Side Domes */}
-            <View style={styles.sideDomes}>
-              <View style={styles.sideDome} />
-              <View style={styles.sideDome} />
-            </View>
-            {/* Base Structure */}
-            <View style={styles.base} />
-          </View>
-        </View>
-      </View>
-
-      {/* CTA Button - Bottom Fixed */}
-      <View style={styles.buttonArea}>
-        <Pressable
-          style={({ pressed }) => [
-            styles.ctaButton,
-            pressed && styles.ctaButtonPressed,
-          ]}
-          onPress={() => {
-            /* Navigation will be added later */
-          }}
-        >
-          <Text style={styles.buttonLabel}>Get Started</Text>
-        </Pressable>
-      </View>
+      </ScrollView>
     </LinearGradient>
+  );
+}
+
+function SectionHeader({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <View style={styles.sectionHeader}>
+      <Text style={styles.sectionEyebrow}>{eyebrow}</Text>
+      <Text style={styles.sectionTitle}>{title}</Text>
+      <Text style={styles.sectionDescription}>{description}</Text>
+    </View>
   );
 }
 
@@ -152,385 +244,296 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
   },
-
-  watermarkContainer: {
+  scrollContent: {
+    paddingHorizontal: 18,
+    paddingTop: 18,
+    paddingBottom: 28,
+    gap: 18,
+  },
+  glowTop: {
     position: "absolute",
-    top: "15%",
-    right: "5%",
-    opacity: 0.06,
-    zIndex: 0,
+    top: -120,
+    right: -80,
+    width: 220,
+    height: 220,
+    borderRadius: 120,
+    backgroundColor: "rgba(31, 122, 61, 0.12)",
   },
-
-  watermark: {
-    fontSize: 180,
-  },
-
-  mainContainer: {
-    flex: 1,
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingHorizontal: 20,
-    paddingTop: 40,
-    zIndex: 1,
-  },
-
-  /* HERO SECTION */
-  heroSection: {
-    alignItems: "center",
-    marginTop: 20,
-  },
-
-  iconWrapper: {
-    marginBottom: 24,
-  },
-
-  handsCross: {
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    backgroundColor: "rgba(27, 94, 32, 0.1)",
-    justifyContent: "center",
-    alignItems: "center",
-    shadowColor: "#1B5E20",
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    elevation: 3,
-  },
-
-  crossIcon: {
-    fontSize: 48,
-    color: "#1B5E20",
-    fontWeight: "700",
-  },
-
-  appTitle: {
-    fontSize: 44,
-    fontWeight: "700",
-    color: "#1B5E20",
-    marginBottom: 12,
-    letterSpacing: 0.3,
-  },
-
-  taglineText: {
-    fontSize: 14,
-    lineHeight: 21,
-    color: "#2E7D32",
-    textAlign: "center",
-    paddingHorizontal: 10,
-    fontWeight: "500",
-    marginBottom: 30,
-  },
-
-  /* FEATURES ROW */
-  featuresRow: {
-    flexDirection: "row",
-    width: "100%",
-    justifyContent: "space-around",
-    alignItems: "flex-start",
-    marginVertical: 20,
-  },
-
-  featureBox: {
-    alignItems: "center",
-    flex: 1,
-  },
-
-  featureCircle: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    backgroundColor: "rgba(27, 94, 32, 0.08)",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 12,
-  },
-
-  featureEmoji: {
-    fontSize: 32,
-  },
-
-  featureName: {
-    fontSize: 12,
-    fontWeight: "700",
-    color: "#1B5E20",
-    textAlign: "center",
-  },
-
-  /* ILLUSTRATION SECTION */
-  illustrationSection: {
-    height: 140,
-    width: "100%",
-    justifyContent: "flex-end",
-    alignItems: "center",
-    marginVertical: 20,
-  },
-
-  tajMahalContainer: {
-    width: 140,
-    height: 100,
-    position: "relative",
-    alignItems: "center",
-    justifyContent: "flex-end",
-  },
-
-  mainDome: {
-    width: 70,
-    height: 55,
-    borderTopLeftRadius: 35,
-    borderTopRightRadius: 35,
-    backgroundColor: "#4CAF50",
-    opacity: 0.4,
-    marginBottom: 8,
-  },
-
-  sideDomes: {
-    flexDirection: "row",
-    width: "100%",
-    justifyContent: "space-between",
-    paddingHorizontal: 15,
+  glowBottom: {
     position: "absolute",
-    bottom: 8,
+    bottom: 60,
+    left: -90,
+    width: 180,
+    height: 180,
+    borderRadius: 120,
+    backgroundColor: "rgba(15, 118, 110, 0.08)",
   },
-
-  sideDome: {
-    width: 14,
-    height: 45,
-    borderTopLeftRadius: 7,
-    borderTopRightRadius: 7,
-    backgroundColor: "#4CAF50",
-    opacity: 0.35,
-  },
-
-  base: {
-    width: "100%",
-    height: 8,
-    backgroundColor: "#4CAF50",
-    opacity: 0.25,
-    borderRadius: 4,
-  },
-
-  /* BUTTON AREA */
-  buttonArea: {
-    paddingHorizontal: 20,
-    paddingBottom: 50,
-    paddingTop: 20,
-    width: "100%",
-    alignItems: "center",
-    zIndex: 2,
-  },
-
-  ctaButton: {
-    width: "100%",
-    paddingVertical: 16,
-    paddingHorizontal: 30,
-    backgroundColor: "#1B5E20",
-    borderRadius: 28,
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor: "#1B5E20",
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.35,
-    shadowRadius: 10,
+  heroCard: {
+    borderRadius: 32,
+    padding: 20,
+    shadowColor: "#0E3B22",
+    shadowOpacity: 0.18,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 10 },
     elevation: 8,
   },
-
-  ctaButtonPressed: {
-    backgroundColor: "#0D3817",
-    shadowOpacity: 0.2,
+  heroBadge: {
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(255, 255, 255, 0.16)",
+    borderColor: "rgba(255, 255, 255, 0.24)",
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    marginBottom: 14,
   },
-
-  buttonLabel: {
-    color: "#FFFFFF",
-    fontSize: 16,
+  heroBadgeText: {
+    color: "#F4FFF7",
+    fontSize: 12,
     fontWeight: "700",
+    letterSpacing: 0.8,
+    textTransform: "uppercase",
+  },
+  heroKicker: {
+    color: "#D5F1DB",
+    fontSize: 12,
+    fontWeight: "600",
+    letterSpacing: 0.4,
+    textTransform: "uppercase",
+  },
+  heroTitle: {
+    marginTop: 10,
+    color: "#FFFFFF",
+    fontSize: 42,
+    fontWeight: "800",
     letterSpacing: 0.4,
   },
-});
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  heroCopy: {
+    marginTop: 10,
+    color: "#ECF9EF",
+    fontSize: 15,
+    lineHeight: 22,
   },
-
-  watermark: {
-    position: "absolute",
-    top: "20%",
-    left: "10%",
-    opacity: 0.08,
-    zIndex: 0,
+  heroPills: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 10,
+    marginTop: 18,
   },
-
-  watermarkText: {
-    fontSize: 200,
+  heroPill: {
+    backgroundColor: "rgba(255, 255, 255, 0.14)",
+    borderColor: "rgba(255, 255, 255, 0.18)",
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
   },
-
-  content: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    paddingHorizontal: 20,
-    zIndex: 1,
-  },
-
-  logoSection: {
-    alignItems: "center",
-    marginBottom: 40,
-  },
-
-  iconContainer: {
-    marginBottom: 20,
-  },
-
-  medicalCross: {
-    width: 80,
-    height: 80,
-    justifyContent: "center",
-    alignItems: "center",
-    position: "relative",
-  },
-
-  crossH: {
-    position: "absolute",
-    width: 60,
-    height: 18,
-    backgroundColor: "#1B5E20",
-    borderRadius: 9,
-  },
-
-  crossV: {
-    position: "absolute",
-    width: 18,
-    height: 60,
-    backgroundColor: "#1B5E20",
-    borderRadius: 9,
-  },
-
-  appName: {
-    fontSize: 42,
+  heroPillText: {
+    color: "#FFFFFF",
+    fontSize: 12,
     fontWeight: "700",
-    color: "#1B5E20",
-    marginBottom: 12,
-    letterSpacing: 0.5,
   },
-
-  tagline: {
-    fontSize: 14,
-    textAlign: "center",
-    color: "#2E7D32",
-    marginBottom: 20,
-    paddingHorizontal: 15,
-    lineHeight: 21,
-    fontWeight: "500",
-  },
-
-  featuresContainer: {
+  actionRow: {
     flexDirection: "row",
-    justifyContent: "space-around",
-    alignItems: "center",
-    width: "100%",
-    marginBottom: 50,
-    paddingHorizontal: 10,
+    gap: 10,
+    marginTop: 18,
   },
-
-  featureItem: {
-    alignItems: "center",
+  primaryButton: {
     flex: 1,
-  },
-
-  featureIcon: {
-    width: 70,
-    height: 70,
-    borderRadius: 35,
-    backgroundColor: "rgba(27, 94, 32, 0.08)",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 10,
-  },
-
-  featureIconText: {
-    fontSize: 36,
-  },
-
-  featureLabel: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#1B5E20",
-    textAlign: "center",
-  },
-
-  illustration: {
-    height: 120,
-    width: "100%",
-    justifyContent: "flex-end",
-    alignItems: "center",
-    marginBottom: 30,
-  },
-
-  tajMahal: {
-    width: 120,
-    height: 100,
-    justifyContent: "flex-end",
-    alignItems: "center",
-    position: "relative",
-  },
-
-  dome: {
-    width: 60,
-    height: 50,
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 30,
-    backgroundColor: "#4CAF50",
-    opacity: 0.4,
-    marginBottom: 10,
-  },
-
-  minarets: {
-    flexDirection: "row",
-    width: "100%",
-    justifyContent: "space-between",
-    paddingHorizontal: 10,
-    position: "absolute",
-    bottom: 0,
-  },
-
-  minaret: {
-    width: 12,
-    height: 70,
-    backgroundColor: "#4CAF50",
-    opacity: 0.3,
-    borderRadius: 6,
-  },
-
-  buttonContainer: {
-    paddingHorizontal: 20,
-    paddingBottom: 40,
+    backgroundColor: "#F3FFF6",
+    borderRadius: 16,
+    paddingVertical: 14,
     alignItems: "center",
   },
-
-  button: {
-    backgroundColor: "#1B5E20",
-    paddingVertical: 16,
-    paddingHorizontal: 60,
-    borderRadius: 30,
-    width: "100%",
-    alignItems: "center",
-    shadowColor: "#1B5E20",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 6,
+  primaryButtonPressed: {
+    opacity: 0.88,
   },
-
-  buttonPressed: {
-    backgroundColor: "#0D3817",
+  primaryButtonText: {
+    color: "#14532D",
+    fontSize: 14,
+    fontWeight: "800",
+  },
+  secondaryButton: {
+    flex: 1,
+    backgroundColor: "rgba(255, 255, 255, 0.1)",
+    borderColor: "rgba(255, 255, 255, 0.24)",
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingVertical: 14,
+    alignItems: "center",
+  },
+  secondaryButtonPressed: {
     opacity: 0.9,
   },
-
-  buttonText: {
-    color: "white",
-    fontWeight: "700",
-    fontSize: 16,
+  secondaryButtonText: {
+    color: "#FFFFFF",
+    fontSize: 14,
+    fontWeight: "800",
+  },
+  sectionHeader: {
+    marginTop: 2,
+    gap: 6,
+  },
+  sectionEyebrow: {
+    color: "#2F6F44",
+    fontSize: 12,
+    fontWeight: "800",
+    letterSpacing: 0.8,
+    textTransform: "uppercase",
+  },
+  sectionTitle: {
+    color: "#123B24",
+    fontSize: 24,
+    fontWeight: "800",
+  },
+  sectionDescription: {
+    color: "#4D6A57",
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  cardGrid: {
+    gap: 12,
+  },
+  capabilityCard: {
+    backgroundColor: "rgba(255, 255, 255, 0.88)",
+    borderColor: "rgba(20, 83, 45, 0.08)",
+    borderWidth: 1,
+    borderRadius: 22,
+    padding: 16,
+    shadowColor: "#0E3B22",
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
+  },
+  accentBar: {
+    width: 42,
+    height: 5,
+    borderRadius: 999,
+    marginBottom: 12,
+  },
+  capabilityTitle: {
+    color: "#163C26",
+    fontSize: 17,
+    fontWeight: "800",
+    marginBottom: 6,
+  },
+  capabilityDescription: {
+    color: "#54705E",
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  timeline: {
+    gap: 12,
+  },
+  timelineRow: {
+    backgroundColor: "rgba(255, 255, 255, 0.9)",
+    borderColor: "rgba(20, 83, 45, 0.08)",
+    borderWidth: 1,
+    borderRadius: 22,
+    padding: 16,
+    shadowColor: "#0E3B22",
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 1,
+  },
+  stepBadge: {
+    alignSelf: "flex-start",
+    backgroundColor: "#E4F4E9",
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    marginBottom: 10,
+  },
+  stepBadgeText: {
+    color: "#1B5E20",
+    fontSize: 12,
+    fontWeight: "800",
     letterSpacing: 0.5,
+  },
+  stepBody: {
+    gap: 6,
+  },
+  stepTitle: {
+    color: "#163C26",
+    fontSize: 16,
+    fontWeight: "800",
+  },
+  stepDescription: {
+    color: "#58715F",
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  timelineConnector: {
+    height: 12,
+    width: 2,
+    marginTop: 14,
+    marginLeft: 9,
+    backgroundColor: "rgba(27, 94, 32, 0.16)",
+  },
+  guardrailCard: {
+    backgroundColor: "rgba(255, 255, 255, 0.9)",
+    borderColor: "rgba(20, 83, 45, 0.08)",
+    borderWidth: 1,
+    borderRadius: 22,
+    padding: 16,
+    gap: 12,
+  },
+  guardrailRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 10,
+  },
+  guardrailDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 999,
+    backgroundColor: "#1B5E20",
+    marginTop: 4,
+  },
+  guardrailText: {
+    flex: 1,
+    color: "#466054",
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  sourceGrid: {
+    gap: 12,
+  },
+  sourceCard: {
+    backgroundColor: "rgba(255, 255, 255, 0.9)",
+    borderColor: "rgba(20, 83, 45, 0.08)",
+    borderWidth: 1,
+    borderRadius: 20,
+    padding: 16,
+  },
+  sourceLabel: {
+    color: "#1B5E20",
+    fontSize: 15,
+    fontWeight: "800",
+    marginBottom: 6,
+  },
+  sourceDescription: {
+    color: "#58715F",
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  footerCard: {
+    backgroundColor: "#143B24",
+    borderRadius: 24,
+    padding: 18,
+    gap: 8,
+    marginTop: 2,
+  },
+  footerTitle: {
+    color: "#E8F8ED",
+    fontSize: 16,
+    fontWeight: "800",
+  },
+  footerCopy: {
+    color: "#CFE7D6",
+    fontSize: 13,
+    lineHeight: 19,
   },
 });
